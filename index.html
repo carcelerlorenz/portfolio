@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lorenz Carceler — Full Stack Developer</title>
     <meta name="description" content="Portfolio of Lorenz Nicor Carceler, BSIT student at STI College Caloocan and full-stack developer (Node.js, Express.js, MySQL)." />
-    <meta name="theme-color" content="#eef2f4" />
+    <meta name="theme-color" content="#eef3f8" />
     <script>
       // Set the theme before the page paints (saved choice, else the device setting) — avoids a white flash
       (function () {
@@ -13,12 +13,12 @@
         try { t = localStorage.getItem("theme"); } catch (e) {}
         if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0b0919");
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#07111f");
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

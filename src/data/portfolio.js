@@ -11,15 +11,19 @@ export const profile = {
   lastName: "CARCELER",
   fullName: "Lorenz Nicor Carceler",
   location: "NAVOTAS CITY, PHILIPPINES",
-  education: "BS INFORMATION TECHNOLOGY, 4TH YEAR AT STI",
+  education: "BSIT, 4TH YEAR AT STI CALOOCAN",
   focus: "FULL-STACK, BACKEND AND DATABASES",
+  tagline: "I build web systems that serve people, in code and in my community.",
   photo: "/images/me.jpg", // main portrait
   photoAlt: "/images/me-alt.jpg", // shown on hover (or when "Switch portrait" is tapped)
-  currently: { title: "BSIT STUDENT, 4TH YEAR", sub: "STI COLLEGE CALOOCAN" },
-  latestProject: { title: "BARANGAY QUEUE", sub: "NODE.JS + SOCKET.IO, 2026" },
+  // Put your resume PDF in /public (e.g. public/Lorenz-Carceler-Resume.pdf) and set the path here.
+  // While it's "", the Download Resume buttons stay hidden.
+  resumeUrl: "",
+  currently: { title: "4TH YEAR BSIT", sub: "STI COLLEGE CALOOCAN" },
+  latestProject: { title: "BARANGAY QUEUE", sub: "NODE.JS · SOCKET.IO" },
   glance: [
     { label: "PROJECTS", value: 6 },
-    { label: "SKILL SETS", value: 3 },
+    { label: "SKILLS", value: 3 },
     { label: "CERTS", value: 12 },
   ],
 };
@@ -239,7 +243,7 @@ export const projects = [
     title: "OJT HOURS TRACKER",
     meta: "NODE.JS · EXPRESS · MYSQL · REACT · 2026",
     image: "/images/project-ojt-tracker.jpg",
-    colors: ["#157a8c", "#0b3a44"],
+    colors: ["#0a66b2", "#0b1b2e"],
     description:
       "Clock in and out of your OJT, see how close you are to your required hours with an estimated finish date, and print a monthly Daily Time Record for your supervisor to sign.",
     sourceUrl: "",
@@ -261,7 +265,7 @@ export const projects = [
     title: "STUDENT INFO SYSTEM",
     meta: "MYSQL · DATABASE DESIGN · 2022–2023",
     image: "/images/project-sims.jpg",
-    colors: ["#3b2a8a", "#120c2b"],
+    colors: ["#183454", "#0b1b2e"],
     description:
       "A database-driven app that streamlines student record administration and academic data tracking, with optimized MySQL queries.",
     sourceUrl: "",
@@ -296,7 +300,7 @@ export const featured = [
     ],
     tags: ["NODE.JS", "EXPRESS", "MYSQL", "RENDER"],
     image: "/images/project-traiski.jpg",
-    colors: ["#d7efe9", "#157a8c"],
+    colors: ["#d6e2ee", "#0a66b2"],
     details: "traiski",
     siteUrl: "https://srtvhs-elms.website/",
   },

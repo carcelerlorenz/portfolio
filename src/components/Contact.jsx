@@ -1,6 +1,6 @@
 import Topo from "./Topo.jsx";
 import { Arrow } from "./ui.jsx";
-import { contacts, contactText } from "../data/portfolio.js";
+import { contacts, contactText, profile } from "../data/portfolio.js";
 
 export default function Contact() {
   return (
@@ -10,6 +10,11 @@ export default function Contact() {
         <div className="reveal">
           <h2 className="title huge">LET'S<br />WORK.</h2>
           <p className="muted">{contactText}</p>
+          {profile.resumeUrl && (
+            <a href={profile.resumeUrl} className="btn-solid resume-btn" target="_blank" rel="noopener" download>
+              DOWNLOAD RESUME <Arrow />
+            </a>
+          )}
         </div>
         <div className="contact-list reveal">
           {contacts.map((c) => (

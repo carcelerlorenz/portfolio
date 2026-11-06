@@ -1,48 +1,18 @@
-import { useState } from "react";
-
-const getTheme = () => document.documentElement.dataset.theme || "light";
-
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0b0919" : "#eef2f4");
-  try {
-    localStorage.setItem("theme", theme);
-  } catch {
-    /* storage blocked — theme still works for this visit */
-  }
-}
+import { useEffect, useState } from "react";
+import { centerOf, getTheme, switchTheme } from "../theme.js";
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState(getTheme);
 
-  const toggle = (e) => {
-    const next = theme === "dark" ? "light" : "dark";
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // stay in sync when something else (e.g. the hero Aura button) changes the theme
+  useEffect(() => {
+    const onChange = (e) => setTheme(e.detail);
+    window.addEventListener("themechange", onChange);
+    return () => window.removeEventListener("themechange", onChange);
+  }, []);
 
-    // Browsers without View Transitions (or reduced motion): switch instantly
-    if (!document.startViewTransition || reduceMotion) {
-      applyTheme(next);
-      setTheme(next);
-      return;
-    }
-
-    // New theme spreads out in a circle from the button
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = r.left + r.width / 2;
-    const y = r.top + r.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-
-    const transition = document.startViewTransition(() => {
-      applyTheme(next);
-      setTheme(next);
-    });
-    transition.ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 750, easing: "cubic-bezier(.77, 0, .18, 1)", pseudoElement: "::view-transition-new(root)" }
-      );
-    });
-  };
+  // new theme spreads out in a circle from the button
+  const toggle = (e) => switchTheme(theme === "dark" ? "light" : "dark", ...centerOf(e.currentTarget));
 
   return (
     <button
