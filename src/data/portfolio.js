@@ -26,7 +26,7 @@ export const profile = {
 
 export const about = {
   lead: "I'm a 4th-year BS Information Technology student at STI College Caloocan. I build full-stack web apps, with a focus on backend engineering: Node.js, Express.js, REST APIs and MySQL.",
-  sub: "I'm looking for a 480-hour OJT / Software Engineering Internship where I can help build scalable web applications and data-driven solutions.",
+  sub: "Outside of code, I serve my community as an elected SK Kagawad of Barangay NBBS Dagat-Dagatan, Navotas City, where I've built my leadership, public speaking and communication skills. I'm looking for a 480-hour OJT / Software Engineering Internship where I can help build scalable web applications and data-driven solutions.",
   facts: [
     { label: "STUDYING", value: "BS Information Technology, 4th year, STI College Caloocan" },
     { label: "BASED IN", value: "Navotas City, Metro Manila" },
@@ -127,13 +127,62 @@ export const courseCerts = {
   ],
 };
 
+// Public service: Sangguniang Kabataan (SK) role
+export const leadership = {
+  kicker: "ELECTED YOUTH OFFICIAL",
+  badge: "✦ PUBLIC SERVICE",
+  title: "SK KAGAWAD",
+  subtitle: "SANGGUNIANG KABATAAN · BRGY. NBBS DAGAT-DAGATAN",
+  description:
+    "Alongside my IT studies, I serve as an elected SK Kagawad (youth councilor) of Barangay NBBS Dagat-Dagatan, Navotas City. I help plan and run programs for the barangay's youth, take part in council sessions, and work with residents, barangay officials and partner groups to turn ideas into projects people actually show up for.",
+  meta: [
+    { label: "POSITION", value: "SK Kagawad" },
+    { label: "BARANGAY", value: "NBBS Dagat-Dagatan" },
+    { label: "CITY", value: "Navotas City" },
+  ],
+  tags: ["LEADERSHIP", "PUBLIC SERVICE", "YOUTH DEVELOPMENT"],
+  photos: ["/images/sk-council.jpg", "/images/sk-agri-aralan.jpg"],
+  pageUrl: "https://www.facebook.com/SKDagatDagatan",
+  pageLabel: "SK FACEBOOK PAGE",
+  // What the role involves
+  duties: [
+    {
+      kicker: "01 · PROGRAMS",
+      title: "Youth programs & events",
+      text: "Plan and run activities for the youth: seminars, sports, livelihood and environmental programs like Agri-Aralan, a community session on growing fruits and vegetables.",
+    },
+    {
+      kicker: "02 · LEGISLATION",
+      title: "Council sessions & resolutions",
+      text: "Sit in SK council sessions, deliberate on proposals and help draft and pass resolutions that shape youth projects in the barangay.",
+    },
+    {
+      kicker: "03 · PLANNING",
+      title: "Planning & budgeting",
+      text: "Help prepare the youth development and investment plans, deciding which projects to fund and keeping spending accountable to the community.",
+    },
+    {
+      kicker: "04 · OUTREACH",
+      title: "Community & communication",
+      text: "Speak in front of residents, host programs, coordinate with barangay officials and partners, and keep the youth informed through the SK's public page.",
+    },
+  ],
+  // Soft skills the role built
+  skills: [
+    "Public Speaking", "Communication", "Leadership", "Teamwork", "Event Planning",
+    "Project Management", "Budgeting", "Stakeholder Coordination", "Community Engagement",
+    "Problem Solving", "Accountability",
+  ],
+};
+
 export const skills = [
   {
     kicker: "INTERFACE",
     title: "FRONTEND",
-    description: "Responsive web interfaces built from clean HTML, CSS and JavaScript, with attention to UI/UX.",
+    description: "Responsive web interfaces built with HTML, CSS, JavaScript and React (this portfolio is React + Vite), with attention to UI/UX.",
     items: [
       ["HTML5", icon("html5")], ["CSS3", icon("css3")], ["JavaScript", icon("javascript")],
+      ["React", icon("react")], ["JSX", null], ["Vite", icon("vitejs")],
       ["Responsive Design", null], ["UI/UX Implementation", null],
     ],
   },

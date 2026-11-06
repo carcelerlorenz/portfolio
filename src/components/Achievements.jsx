@@ -3,7 +3,7 @@ import Topo from "./Topo.jsx";
 import { Arrow, Media, SectionHead } from "./ui.jsx";
 import { achievements, achievementsHead, courseCerts } from "../data/portfolio.js";
 
-function Carousel({ photos, badge, title }) {
+export function Carousel({ photos, badge, title }) {
   const [i, setI] = useState(0);
   const go = (n) => setI((n + photos.length) % photos.length);
   const many = photos.length > 1;

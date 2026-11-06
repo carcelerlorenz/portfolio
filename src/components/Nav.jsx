@@ -6,6 +6,7 @@ import ThemeToggle from "./ThemeToggle.jsx";
 const links = [
   ["about", "About"],
   ["achievements", "Achievements"],
+  ["leadership", "Leadership"],
   ["skills", "Skills"],
   ["projects", "Projects"],
   ["featured", "Featured"],

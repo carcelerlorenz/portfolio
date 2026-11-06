@@ -3,6 +3,7 @@ import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
 import Achievements from "./components/Achievements.jsx";
+import Leadership from "./components/Leadership.jsx";
 import Skills from "./components/Skills.jsx";
 import Projects from "./components/Projects.jsx";
 import Featured from "./components/Featured.jsx";
@@ -34,6 +35,7 @@ export default function App() {
         <Hero />
         <About />
         <Achievements />
+        <Leadership />
         <Skills />
         <Projects />
         <Featured />
