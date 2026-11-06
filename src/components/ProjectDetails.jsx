@@ -96,7 +96,7 @@ export default function ProjectDetails() {
           {/* Features per portal */}
           <section className="pd-block">
             <p className="label teal">FEATURES</p>
-            <h3 className="pd-h">{p.portals.length} PORTALS, ONE SYSTEM</h3>
+            <h3 className="pd-h">{p.featuresTitle || `${p.portals.length} PORTALS, ONE SYSTEM`}</h3>
             <div className="pd-tabs" role="tablist">
               {p.portals.map((portal, i) => (
                 <button key={portal.name} role="tab" aria-selected={tab === i}
@@ -113,7 +113,7 @@ export default function ProjectDetails() {
           {/* Security */}
           <section className="pd-block">
             <p className="label teal">SECURITY</p>
-            <h3 className="pd-h">BUILT TO PROTECT STUDENT DATA</h3>
+            <h3 className="pd-h">{p.securityTitle || "BUILT TO PROTECT STUDENT DATA"}</h3>
             <div className="pd-sec-grid">
               {p.security.map((s) => (
                 <div className="bracket pd-sec" key={s.title}>

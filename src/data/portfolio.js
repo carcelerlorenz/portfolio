@@ -16,9 +16,9 @@ export const profile = {
   photo: "/images/me.jpg", // main portrait
   photoAlt: "/images/me-alt.jpg", // shown on hover (or when "Switch portrait" is tapped)
   currently: { title: "BSIT STUDENT, 4TH YEAR", sub: "STI COLLEGE CALOOCAN" },
-  latestProject: { title: "TRAISKI LMS", sub: "NODE.JS + MYSQL, 2026" },
+  latestProject: { title: "BARANGAY QUEUE", sub: "NODE.JS + SOCKET.IO, 2026" },
   glance: [
-    { label: "PROJECTS", value: 3 },
+    { label: "PROJECTS", value: 5 },
     { label: "SKILL SETS", value: 3 },
     { label: "CERTS", value: 12 },
   ],
@@ -176,6 +176,28 @@ export const projects = [
     details: "traiski", // opens the case study in projectDetails below
   },
   {
+    title: "BARANGAY QUEUE",
+    meta: "NODE.JS · SOCKET.IO · MYSQL · REACT · 2026",
+    image: "/images/project-barangay-queue.jpg",
+    colors: ["#0f2a5c", "#08142e"],
+    description:
+      "A real-time queue system for a barangay hall. Residents get a number on their phone, a TV shows who is being served at each window, and their phone rings when it's their turn.",
+    sourceUrl: "",
+    liveUrl: "",
+    details: "barangay-queue",
+  },
+  {
+    title: "OJT HOURS TRACKER",
+    meta: "NODE.JS · EXPRESS · MYSQL · REACT · 2026",
+    image: "/images/project-ojt-tracker.jpg",
+    colors: ["#157a8c", "#0b3a44"],
+    description:
+      "Clock in and out of your OJT, see how close you are to your required hours with an estimated finish date, and print a monthly Daily Time Record for your supervisor to sign.",
+    sourceUrl: "",
+    liveUrl: "",
+    details: "ojt-tracker",
+  },
+  {
     title: "STUDENT INFO SYSTEM",
     meta: "MYSQL · DATABASE DESIGN · 2022–2023",
     image: "/images/project-sims.jpg",
@@ -306,6 +328,159 @@ export const projectDetails = {
       { group: "Backend", items: ["Node.js", "Express 5", "JWT (httpOnly cookie)", "bcrypt", "Nodemailer", "Sharp"] },
       { group: "Database", items: ["MySQL", "mysql2", "77 migrations"] },
       { group: "Testing & ops", items: ["Node test runner", "Playwright", "ESLint", "Git & GitHub", "Render"] },
+    ],
+  },
+  "barangay-queue": {
+    kicker: "PERSONAL PROJECT · 2026",
+    title: "BARANGAY QUEUE",
+    tagline: "A real-time queue system for the barangay hall: no more crowding at the counter",
+    image: "/images/project-barangay-queue.jpg",
+    liveUrl: "",
+    sourceUrl: "",
+    featuresTitle: "4 SCREENS, ONE LIVE QUEUE",
+    securityTitle: "SAFE FOR A PUBLIC HALL",
+    stats: [
+      { value: "4", label: "Screens" },
+      { value: "~1s", label: "Live updates" },
+      { value: "0", label: "Duplicate numbers" },
+      { value: "6", label: "Services" },
+    ],
+    overview: [
+      "Residents usually wait in a crowded line at the barangay hall without knowing how long it will take. Barangay Queue lets them get a number by scanning a QR code, see how many people are ahead, and wait anywhere: their phone chimes and vibrates when it's their turn.",
+      "A TV in the hall shows who is being served at each window and announces each call out loud. Staff run their window from a simple console, and the admin gets a daily report.",
+    ],
+    role: [
+      "Built the whole system on my own: Express API, MySQL schema, Socket.io real-time layer and React front end",
+      "Made numbers impossible to repeat, even when many people take one at the same time, using an atomic counter in MySQL",
+      "Made sure two windows can never call the same person, using SELECT … FOR UPDATE SKIP LOCKED",
+      "Wrote unit tests and tested the full flow on the API and the live Socket.io events",
+    ],
+    portals: [
+      {
+        name: "Resident",
+        points: [
+          "Pick a service (Clearance, Indigency, Residency, Cedula and more) and get a number like C-004",
+          "Live ticket page: how many are ahead and the estimated wait",
+          "Chime and vibration when your number is called",
+          "Priority lane for senior citizens, PWDs and pregnant women",
+          "Kiosk mode for a shared tablet at the entrance; the interface is in Filipino",
+        ],
+      },
+      {
+        name: "TV Display",
+        points: [
+          "\"Now serving\" for every window, plus the next numbers per service",
+          "Full-screen spotlight, chime and voice announcement when a number is called",
+          "QR code residents can scan to get a number",
+          "Recovers on its own after a dropped connection",
+        ],
+      },
+      {
+        name: "Staff",
+        points: [
+          "Choose a window, then Call next, Recall, Done or No-show",
+          "Keyboard shortcuts (N, R, D, S) for fast work at the counter",
+          "Each window only calls numbers for the services it handles; priority numbers go first",
+          "Put a no-show back in line when they return",
+        ],
+      },
+      {
+        name: "Admin",
+        points: [
+          "Daily report: numbers issued and served, no-shows, average wait and service time",
+          "Busiest hours of the day and numbers served per staff member",
+          "Manage services, windows, staff accounts and the barangay name",
+        ],
+      },
+    ],
+    security: [
+      { title: "No double calls", text: "Row locking with SKIP LOCKED: two windows never get the same resident." },
+      { title: "Unique numbers", text: "An atomic daily counter in MySQL, so numbers never repeat under load." },
+      { title: "Private by default", text: "Residents' names are visible to staff only; public screens show numbers only." },
+      { title: "Unguessable tickets", text: "Each ticket link is random, so no one can cancel someone else's number." },
+      { title: "Staff accounts", text: "bcrypt passwords, rate-limited login, httpOnly cookies, instant lockout of deactivated accounts." },
+      { title: "Hardened API", text: "CSRF header check, per-IP rate limits and parameterized queries." },
+    ],
+    stack: [
+      { group: "Frontend", items: ["React 18", "Vite", "React Router", "Socket.io client", "Web Audio & Speech APIs"] },
+      { group: "Backend", items: ["Node.js", "Express 5", "Socket.io", "JWT (httpOnly cookie)", "bcrypt"] },
+      { group: "Database", items: ["MySQL 8", "mysql2", "Transactions & row locking"] },
+      { group: "Testing & ops", items: ["Node test runner", "Git & GitHub"] },
+    ],
+  },
+  "ojt-tracker": {
+    kicker: "PERSONAL PROJECT · 2026",
+    title: "OJT HOURS TRACKER",
+    tagline: "Track your OJT hours, know when you'll finish, and print your DTR",
+    image: "/images/project-ojt-tracker.jpg",
+    liveUrl: "",
+    sourceUrl: "",
+    featuresTitle: "4 PAGES, ONE TRACKER",
+    securityTitle: "EACH STUDENT'S DATA STAYS THEIR OWN",
+    stats: [
+      { value: "4", label: "Pages" },
+      { value: "1-click", label: "Clock in / out" },
+      { value: "DTR", label: "Print or PDF" },
+      { value: "10", label: "Unit tests" },
+    ],
+    overview: [
+      "OJT students have to log their hours every day and reach a required total, often 480 hours. Keeping that in a notebook or spreadsheet makes it easy to lose track and hard to know when you'll actually finish.",
+      "OJT Hours Tracker lets you clock in and out with one tap, shows your progress and an estimated finish date based on your own work days, and turns your logs into a monthly Daily Time Record ready for your supervisor's signature.",
+    ],
+    role: [
+      "Built the whole app on my own: Express API, MySQL schema and React front end",
+      "Wrote the hour rules: lunch break subtracted for long shifts, Philippine time throughout, no overlapping or future entries",
+      "Calculated the finish date from the student's own schedule (hours per day and work days)",
+      "Designed a printable DTR with signature lines, plus CSV export",
+    ],
+    portals: [
+      {
+        name: "Dashboard",
+        points: [
+          "Clock in / clock out with a live timer",
+          "Progress ring with hours done, hours left and the estimated finish date",
+          "This week's hours as a bar chart, days worked and average per day",
+          "Recent logs at a glance",
+        ],
+      },
+      {
+        name: "Time Logs",
+        points: [
+          "Add a day you forgot to clock, or edit and delete entries",
+          "Overlapping entries and future times are rejected",
+          "Notes on what you worked on each day",
+          "CSV export per month",
+        ],
+      },
+      {
+        name: "DTR",
+        points: [
+          "Monthly Daily Time Record, ready to print or save as PDF",
+          "Student and supervisor signature lines",
+          "Monthly total of hours",
+        ],
+      },
+      {
+        name: "Settings",
+        points: [
+          "Name, school, course, company and supervisor",
+          "Required hours, hours per day, default break and work days",
+          "Light and dark mode; works on phones",
+        ],
+      },
+    ],
+    security: [
+      { title: "Hashed passwords", text: "bcrypt hashing and a rate-limited login." },
+      { title: "Secure sessions", text: "JWT in an httpOnly, SameSite=Lax cookie." },
+      { title: "CSRF guard", text: "Every write must carry the app's own request header." },
+      { title: "Scoped queries", text: "Parameterized SQL, always limited to the logged-in user." },
+      { title: "Safe CSV export", text: "Spreadsheet formulas are escaped so an export can't run code in Excel." },
+    ],
+    stack: [
+      { group: "Frontend", items: ["React 18", "Vite", "React Router"] },
+      { group: "Backend", items: ["Node.js", "Express", "JWT (httpOnly cookie)", "bcrypt"] },
+      { group: "Database", items: ["MySQL 8", "mysql2"] },
+      { group: "Testing & ops", items: ["Node test runner", "Git & GitHub"] },
     ],
   },
 };
