@@ -28,3 +28,8 @@ public/
   images/       portraits, project screenshots, certificate images
   certificates/ certificate PDFs
 ```
+
+edit or add 
+git add -A
+git commit -m "describe what changed"
+git push
