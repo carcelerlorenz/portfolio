@@ -18,7 +18,7 @@ export const profile = {
   currently: { title: "BSIT STUDENT, 4TH YEAR", sub: "STI COLLEGE CALOOCAN" },
   latestProject: { title: "BARANGAY QUEUE", sub: "NODE.JS + SOCKET.IO, 2026" },
   glance: [
-    { label: "PROJECTS", value: 5 },
+    { label: "PROJECTS", value: 6 },
     { label: "SKILL SETS", value: 3 },
     { label: "CERTS", value: 12 },
   ],
@@ -196,6 +196,17 @@ export const projects = [
     sourceUrl: "",
     liveUrl: "",
     details: "ojt-tracker",
+  },
+  {
+    title: "1 HASI SOLUTION",
+    meta: "HTML · CSS · JAVASCRIPT · 2026",
+    image: "/images/project-1hasi.jpg",
+    colors: ["#1f7a1f", "#070807"],
+    description:
+      "A business website for 1 HASI Solution, an industrial hardware supplier and fabricator in Calamba, Laguna. It shows their products and past work, and customers can send a quote request by SMS, email or Facebook.",
+    sourceUrl: "",
+    liveUrl: "",
+    details: "1hasi",
   },
   {
     title: "STUDENT INFO SYSTEM",
@@ -481,6 +492,78 @@ export const projectDetails = {
       { group: "Backend", items: ["Node.js", "Express", "JWT (httpOnly cookie)", "bcrypt"] },
       { group: "Database", items: ["MySQL 8", "mysql2"] },
       { group: "Testing & ops", items: ["Node test runner", "Git & GitHub"] },
+    ],
+  },
+  "1hasi": {
+    kicker: "BUSINESS WEBSITE · CALAMBA, LAGUNA · 2026",
+    title: "1 HASI SOLUTION",
+    tagline: "A website for an industrial hardware supplier: show the products, get the quote requests",
+    image: "/images/project-1hasi.jpg",
+    liveUrl: "",
+    sourceUrl: "",
+    featuresTitle: "ONE PAGE, FROM BROWSING TO QUOTE",
+    securityTitle: "BUILT TO BE FAST AND EASY TO RUN",
+    stats: [
+      { value: "1", label: "Page" },
+      { value: "9", label: "Product categories" },
+      { value: "3", label: "Ways to send a quote" },
+      { value: "0", label: "Servers needed" },
+    ],
+    overview: [
+      "1 HASI Solution is a hardware supplier in Calamba, Laguna that sources and fabricates almost anything for factories and businesses: heavy-duty casters, custom gears, cooling tower fills, stainless materials, forklifts and more. Before this, all they had online was a Facebook page.",
+      "The website explains what they supply in one look, shows real photos of past orders, and turns a customer's request into a ready-to-send quote message, so the business gets complete details on the first message.",
+    ],
+    role: [
+      "Designed and built the whole site: layout, brand colors taken from their logo, copy in English and Filipino",
+      "Organized their products into 9 categories based on their actual orders and Facebook posts",
+      "Built the quote form that formats a request and sends it by SMS, email or Facebook Messenger",
+      "Made it responsive for phones, with a mobile menu, photo lightbox and scroll animations",
+    ],
+    portals: [
+      {
+        name: "Products",
+        points: [
+          "9 categories: casters, custom fabrication, cooling tower fills, material handling, stainless & steel and more",
+          "An \"Anything Else\" card for hard-to-find items they can source",
+          "Scrolling banner of everything they supply",
+        ],
+      },
+      {
+        name: "Our Work",
+        points: [
+          "Gallery of real orders: casters, nylon and steel gears, bronze bushings, a stainless hopper",
+          "Tap a photo to view it full screen",
+          "Link to more photos on their Facebook page",
+        ],
+      },
+      {
+        name: "Quote",
+        points: [
+          "Form for name, company, contact number, category, items and delivery location",
+          "Send via SMS (works on Android and iPhone), email, or copy and open Facebook",
+          "Checks for missing fields before sending",
+        ],
+      },
+      {
+        name: "Contact",
+        points: [
+          "Tap-to-call phone number and email link",
+          "Floating quote button that appears while scrolling",
+          "Business details in the footer: location and hours",
+        ],
+      },
+    ],
+    security: [
+      { title: "No backend to maintain", text: "Quotes go straight to the owner's phone, email or Messenger. Nothing to host or pay for." },
+      { title: "No stored customer data", text: "The site doesn't save anything, so there's no personal data to protect." },
+      { title: "Lightweight", text: "Plain HTML, CSS and JavaScript with no framework, so it loads fast on mobile data." },
+      { title: "Accessible", text: "Labeled form fields, keyboard support and reduced motion for users who need it." },
+    ],
+    stack: [
+      { group: "Frontend", items: ["HTML5", "CSS3 (Grid, Flexbox)", "Vanilla JavaScript"] },
+      { group: "Features", items: ["IntersectionObserver", "Clipboard API", "sms: & mailto: links"] },
+      { group: "Design", items: ["Responsive design", "Google Fonts", "Inline SVG icons"] },
+      { group: "Tools", items: ["Git & GitHub", "VS Code", "Claude"] },
     ],
   },
 };
